@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://cinfx6scmuba0"]
+
+[ext_resource type="PackedScene" uid="uid://c2eeoea7ofmfr" path="res://scenes/player/player_character.tscn" id="1_ba0x2"]
+
+[sub_resource type="Gradient" id="Gradient_uwrxv"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yqjtg"]
+gradient = SubResource("Gradient_uwrxv")
+fill_from = Vector2(0.141026, 0.465812)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_uwrxv"]
+
+[node name="game" type="Node2D"]
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(1, -34.5)
+scale = Vector2(465.625, 264.063)
+energy = 1.48
+texture = SubResource("GradientTexture2D_yqjtg")
+texture_scale = 0.01
+
+[node name="player" parent="." instance=ExtResource("1_ba0x2")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -27)
+zoom = Vector2(4.34, 4.34)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_uwrxv")

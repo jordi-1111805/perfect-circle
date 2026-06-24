@@ -1,0 +1,85 @@
+[gd_scene load_steps=9 format=3 uid="uid://kc5qxmpeyyk2"]
+
+[ext_resource type="Texture2D" uid="uid://cv4efbrq0frfi" path="res://art/dialoge_art/character 1#.png" id="1_dyarx"]
+[ext_resource type="Script" uid="uid://dhits88mwtfeg" path="res://scripts/ui/dialog_box.gd" id="1_s1g3j"]
+[ext_resource type="FontFile" uid="uid://cu37lvn7lkunt" path="res://art/ui/fonts/PixelifySans-Regular.ttf" id="2_qdwih"]
+[ext_resource type="Texture2D" uid="uid://ej18qrpaimgg" path="res://art/dialoge_art/expressions_0002_Laagsamenstelling-3.png" id="3_3mjyq"]
+[ext_resource type="Texture2D" uid="uid://rbq3g4cbxyne" path="res://art/dialoge_art/character_Miles_expression_neutral.png" id="4_2oac0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ojeh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dyarx")
+}],
+"loop": true,
+"name": &"bored",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3mjyq")
+}],
+"loop": true,
+"name": &"confused",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_2oac0")
+}],
+"loop": true,
+"name": &"neutral",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nq18v"]
+bg_color = Color(0.0295066, 0.0295066, 0.0295065, 1)
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="Theme" id="Theme_fm2t3"]
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_nq18v")
+
+[node name="dialogscreen" type="CanvasLayer"]
+follow_viewport_enabled = true
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+script = ExtResource("1_s1g3j")
+scene_text_file = "res://scripts/dialogue/dialogue.json"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control"]
+position = Vector2(199, -294)
+scale = Vector2(0.242064, 0.242064)
+sprite_frames = SubResource("SpriteFrames_3ojeh")
+animation = &"bored"
+
+[node name="dialog box" type="PanelContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -157.0
+offset_right = 1152.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_fm2t3")
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 2
+offset_left = 40.0
+offset_top = -98.0
+offset_right = 279.0
+offset_bottom = -59.0
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_qdwih")
+theme_override_font_sizes/font_size = 32
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Control"]
+color = Color(0.525502, 0.461605, 0.601262, 1)

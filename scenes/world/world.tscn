@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxvptr8swraxr"]
+
+[ext_resource type="Texture2D" uid="uid://cj047uyoenjq3" path="res://art/world/test_world/test_world.png" id="1_dphjl"]
+
+[node name="World" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("1_dphjl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D"]
+position = Vector2(138, 0)
+polygon = PackedVector2Array(-75, 85, -69, 89, -59, 89, -56, 98, -50, 98, -46, 90, -32, 90, -27, 99, -23, 99, -18, 90, -4.24788, 90, 34, 90, 45, 81, 45, 38, 48, 36, 48, 23, 56, 23, 57, 76, 71, 76, 90, 62, 90, 23, 197, 23, 199, -130, 61, -154, -141, -95, -246, -101, -342, -97, -341, 46, -340, 82, -331, 90, -263, 89, -263, 91, -250, 91, -250, 94, -242, 94, -222, 94, -222, 91, -208, 91, -208, 89, -140, 89, -134, 82, -134, 55, -79, 55, -79, 73, -75, 78)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -3
+offset_left = -370.0
+offset_top = -171.0
+offset_right = 329.0
+offset_bottom = 326.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 6.06
+color = Color(0.345098, 0.356863, 0.356863, 1)

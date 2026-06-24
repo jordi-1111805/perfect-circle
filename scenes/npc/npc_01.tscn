@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://dt2vojqgbq7sl"]
+
+[ext_resource type="Texture2D" uid="uid://bci5dev5kwnco" path="res://art/sprites/female_character/female_character.png" id="1_5tiln"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_484iw"]
+atlas = ExtResource("1_5tiln")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oll73"]
+atlas = ExtResource("1_5tiln")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ak4t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_484iw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oll73")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dp222"]
+size = Vector2(12.25, 15)
+
+[node name="Npc01" type="CharacterBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_8ak4t")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 14)
+shape = SubResource("RectangleShape2D_dp222")

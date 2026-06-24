@@ -1,0 +1,14 @@
+{
+  "miles_intro": [
+	{"text": "hey, whatup??!!",
+	"expression":"bored"},
+	{"text": "so.. what is my objective?",
+	"expression":"neutral"}
+  ],
+  "ella_angry": [
+	{"text": "hey, whatup??!!",
+	"expression":"bored"},
+	{"text": "so.. what is my objective?",
+	"expression":"neutral"}
+  ]
+}

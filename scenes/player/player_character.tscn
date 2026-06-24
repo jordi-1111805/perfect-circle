@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://c2eeoea7ofmfr"]
+
+[ext_resource type="Script" uid="uid://chxdrbf61jqw2" path="res://scripts/player_movement.gd" id="1_6r27q"]
+[ext_resource type="Texture2D" uid="uid://b42v05plcp0vy" path="res://art/sprites/main_character/main_character.png" id="1_56udc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6r27q"]
+atlas = ExtResource("1_56udc")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kww55"]
+atlas = ExtResource("1_56udc")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yqrqw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6r27q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kww55")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4h0vy"]
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_6r27q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -32)
+sprite_frames = SubResource("SpriteFrames_yqrqw")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.695108
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, -10)
+shape = SubResource("CircleShape2D_4h0vy")

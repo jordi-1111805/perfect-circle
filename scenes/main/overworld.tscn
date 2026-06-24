@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3 uid="uid://dabyg6dtauhar"]
+
+[ext_resource type="Script" uid="uid://u2uk6wdjml5v" path="res://scripts/ui/dialog.gd" id="1_eveef"]
+[ext_resource type="PackedScene" uid="uid://dt2vojqgbq7sl" path="res://scenes/npc/npc_01.tscn" id="2_82kvr"]
+[ext_resource type="PackedScene" uid="uid://b7rsrv6vahey0" path="res://scenes/player/player_character_overworld.tscn" id="3_eg1cg"]
+[ext_resource type="PackedScene" uid="uid://kc5qxmpeyyk2" path="res://scenes/ui/text_box.tscn" id="4_cahfw"]
+[ext_resource type="PackedScene" uid="uid://dxvptr8swraxr" path="res://scenes/world/world.tscn" id="5_82kvr"]
+[ext_resource type="Texture2D" uid="uid://w8cb1abciwse" path="res://art/light/omzNL.png" id="6_eg1cg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eab5i"]
+size = Vector2(34, 36)
+
+[sub_resource type="Environment" id="Environment_eveef"]
+background_mode = 3
+glow_enabled = true
+glow_blend_mode = 1
+
+[node name="Overworld" type="Node2D"]
+script = ExtResource("1_eveef")
+
+[node name="Npc01" parent="." instance=ExtResource("2_82kvr")]
+position = Vector2(0, -40)
+
+[node name="Player" parent="." instance=ExtResource("3_eg1cg")]
+position = Vector2(0, 2)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+visible = false
+position = Vector2(0, 14)
+zoom = Vector2(3.595, 3.595)
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_horizontal_offset = 0.3
+drag_vertical_offset = 0.3
+
+[node name="dialogscreen" parent="." instance=ExtResource("4_cahfw")]
+visible = false
+follow_viewport_enabled = false
+
+[node name="DialogTrigger" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogTrigger"]
+shape = SubResource("RectangleShape2D_eab5i")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_eveef")
+
+[node name="World" parent="." instance=ExtResource("5_82kvr")]
+position = Vector2(-31, -91)
+
+[node name="light" type="Node2D" parent="."]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="light"]
+color = Color(0.252151, 0.240584, 0.287895, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="light"]
+position = Vector2(-17, -122)
+scale = Vector2(0.560547, 0.494141)
+color = Color(0.892445, 0.312048, 0.667025, 1)
+energy = 3.36
+texture = ExtResource("6_eg1cg")
+
+[node name="PointLight2D2" type="PointLight2D" parent="light"]
+position = Vector2(89, -57)
+scale = Vector2(0.560547, 0.494141)
+energy = 4.18
+texture = ExtResource("6_eg1cg")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="light"]
+color = Color(0.243135, 0.169915, 0.202587, 1)
+energy = 1.1
+
+[connection signal="body_entered" from="DialogTrigger" to="." method="_on_dialog_trigger_body_entered"]
+[connection signal="body_exited" from="DialogTrigger" to="." method="_on_dialog_trigger_body_exited"]
